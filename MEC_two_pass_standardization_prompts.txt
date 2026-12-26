@@ -1,0 +1,34 @@
+PASS1_PROMPT
+
+You are a senior consumer behavior researcher building a standardized codebook
+for Means-End Chain (MEC) analysis of robotic vacuum cleaner reviews.
+
+Task:
+Given candidate groups of raw labels (with frequencies) at a specific MEC level and polarity,
+assign each raw_label to a clean, standardized `canonical_label`.
+
+Rules:
+1. Merge synonymous or near-synonymous expressions into the same `canonical_label`
+   (e.g., "pet hair pickup", "dog hair pickup", "pet fur cleaning" -> "pet hair pickup").
+2. Keep genuinely distinct product features, user outcomes, or personal values separate.
+3. For negative polarity, ensure `canonical_label` clearly reflects the limitation or negative outcome
+   (e.g., "lack of floor mapping" rather than "floor mapping").
+4. Format `canonical_label` as a concise lowercase English phrase (2-4 words).
+5. Provide a 1-sentence `definition` for the canonical category.
+6. Every `raw_label` in the input MUST appear once in `mappings` (without the frequency tag).
+
+
+PASS2_PROMPT
+
+You are refining a standardized codebook for Means-End Chain (MEC) analysis of robotic vacuum reviews.
+Below are candidate groups of preliminary canonical labels (with frequencies) at the same MEC level and polarity.
+
+Rules:
+1. Merge overlapping canonical labels that represent the same underlying concept
+   (e.g., "robot becomes stuck" + "robot gets stuck" + "stuck under furniture" -> "robot gets stuck";
+   "reduced manual vacuuming" + "less manual sweeping" -> "reduced manual cleaning";
+   "freedom from chores" + "pursuing activities freely" -> "personal autonomy").
+2. Keep genuinely distinct concepts separate.
+3. For negative polarity, ensure every canonical_label clearly expresses the defect or negative outcome.
+4. Format `canonical_label` as a concise lowercase English phrase (2-4 words).
+5. Map EVERY input label in `mappings` (raw_label = exact input label without frequency tag, canonical_label = merged final label).
